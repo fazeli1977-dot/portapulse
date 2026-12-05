@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { PORTALDOT_TESTNET } from "./endpoints.js";
 import {
   deployProofContract,
   ensurePortaldotTestnet,
@@ -56,7 +57,16 @@ test("adds the testnet to a wallet that does not know the chain", async () => {
         if (chainId === PORTALDOT_TESTNET_CHAIN_HEX) return null;
         throw Object.assign(new Error("Unknown chain"), { code: 4902 });
       }
-      if (request.method === "wallet_addEthereumChain") chainId = PORTALDOT_TESTNET_CHAIN_HEX;
+      if (request.method === "wallet_addEthereumChain") {
+  chainId = PORTALDOT_TESTNET_CHAIN_HEX;
+  assert.deepEqual(request.params, [{
+    chainId: PORTALDOT_TESTNET_CHAIN_HEX,
+    chainName: "Portaldot V3 Testnet",
+    nativeCurrency: { name: "POT", symbol: "tPOT", decimals: 18 },
+    rpcUrls: [PORTALDOT_TESTNET.evmRpc],
+    blockExplorerUrls: [PORTALDOT_TESTNET.explorer],
+  }]);
+}
       return null;
     },
   };
