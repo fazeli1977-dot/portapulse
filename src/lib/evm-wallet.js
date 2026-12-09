@@ -28,7 +28,7 @@ export async function ensurePortaldotTestnet(wallet) {
       params: [{
         chainId: PORTALDOT_TESTNET_CHAIN_HEX,
         chainName: "Portaldot V3 Testnet",
-        nativeCurrency: { name: "POT", symbol: "tPOT", decimals: 14 },
+        nativeCurrency: { name: "POT", symbol: "tPOT", decimals: 18 },
         rpcUrls: [PORTALDOT_TESTNET.evmRpc],
         blockExplorerUrls: [PORTALDOT_TESTNET.explorer],
       }],

@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
+/test-results/
 
 # Submission working directories (generated assets)
 submission/video-frames/
