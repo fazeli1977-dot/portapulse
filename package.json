@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "deploy": "npm run build && gh-pages -d dist",
     "test": "node --test worker/alert-rules.test.mjs src/lib/endpoints.test.js src/lib/evm-wallet.test.js src/lib/wallet-connection.test.js src/lib/wallet-events.test.js",
+    "test:browser": "playwright test",
     "worker": "node worker/heartbeat.mjs",
     "verify": "node scripts/verify-client.mjs",
     "compile:contract": "node scripts/compile-contract.mjs"
@@ -21,6 +22,7 @@
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
